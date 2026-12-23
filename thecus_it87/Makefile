@@ -1,6 +1,6 @@
 # For building for the current running version of Linux
 ifndef TARGET
-TARGET = $(shell uname -r)
+TARGET ?= $(if $(KERNELRELEASE),$(KERNELRELEASE),$(shell uname -r))
 endif
 
 KERNEL_MODULES = /lib/modules/$(TARGET)
